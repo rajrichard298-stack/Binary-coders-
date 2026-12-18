@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Fake News Detector — screen claims, understand risk signals, and verify before sharing.">
+  <title>truthlens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-icon">S</span><span>Signal<span class="accent">Check</span><small>AI FAKE NEWS DETECTOR</small></span></a>
+    <nav><a href="#how">How it works</a><a href="#about">About</a><a href="#limits">Responsible AI</a></nav>
+    <a class="top-cta" href="#detector">Try the demo <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ML SPRINT 2026 · BINARY CODERS</div>
+        <h1>Trust the signal.<br><span class="gradient-text">Question the viral.</span></h1>
+        <p class="hero-lead">A smarter first step toward news verification. Screen a headline or article, explore risk signals, and know what to check before you share.</p>
+        <div class="hero-actions"><a class="button primary" href="#detector">Analyze a claim <span>→</span></a><a class="button secondary" href="#how">See how it works</a></div>
+        <div class="hero-foot"><span class="shield">✓</span> Designed for explainability, not blind trust <span class="dot-sep">·</span> Human review matters</div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="visual-card">
+          <div class="visual-top"><span class="tiny-label">SIGNAL ANALYSIS</span><span class="live-tag"><i></i> DEMO SYSTEM</span></div>
+          <div class="scan-ring"><div class="ring-core"><span>AI</span><small>SCREENING</small></div></div>
+          <div class="visual-line"><span>Text patterns</span><b>Scanning</b></div>
+          <div class="progress"><span></span></div>
+          <div class="visual-line"><span>Evidence status</span><b class="yellow">Needs review</b></div>
+          <div class="mini-note">Illustrative preview · Not a fact-check verdict</div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-icon">⌁</span> Explainable signals</div>
+        <div class="float-chip chip-bottom"><span class="chip-icon green">✓</span> Verify before you amplify</div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div><strong>01</strong><span>Paste a claim</span></div><div><strong>02</strong><span>Screen the language</span></div><div><strong>03</strong><span>Review the signals</span></div><div><strong>04</strong><span>Verify independently</span></div>
+    </section>
+
+    <section class="detector-section section" id="detector">
+      <div class="section-heading"><div class="eyebrow">LIVE INTERACTIVE DEMO</div><h2>Check the <span class="gradient-text">claim.</span></h2><p>Paste a headline, article excerpt, or claim. This prototype demonstrates a transparent text-based screening experience.</p></div>
+      <div class="detector-grid">
+        <div class="input-panel panel">
+          <div class="panel-head"><div><span class="panel-kicker">INPUT</span><h3>What did you read?</h3></div><span class="step-number">01 / 02</span></div>
+          <label for="video-file">Upload a video to screen (MP4, WebM, MOV)</label>
+          <div class="upload-box" id="upload-box">
+            <input id="video-file" type="file" accept="video/*,.mp4,.webm,.mov,.m4v" hidden>
+            <div class="upload-icon">↥</div>
+            <div class="upload-copy"><b>Choose a video</b><span>or drag and drop it here</span><small>Video is previewed locally in your browser</small></div>
+            <button class="button secondary upload-button" id="choose-video" type="button">Browse files</button>
+          </div>
+          <div class="video-preview hidden" id="video-preview">
+            <video id="video-player" controls></video>
+            <div class="video-file-info"><span id="video-name"></span><button class="text-button" id="remove-video" type="button">Remove video</button></div>
+            <p class="video-note">Prototype note: this uploads/previews the file locally, but does not yet extract speech or verify video claims.</p>
+          </div>
+          <label for="claim">Headline or article text</label>
+          <textarea id="claim" placeholder="Paste a news headline or claim here…"></textarea>
+          <div class="input-meta"><span id="char-count">0 characters</span><button class="text-button" id="clear-btn" type="button">Clear text</button></div>
+          <div class="examples"><span>Try an example:</span><button class="example" data-example="Scientists confirm a new planet discovered by a telescope">Neutral claim</button><button class="example" data-example="SHOCKING! Share now! A secret cure is being hidden from everyone!!!">High-risk wording</button></div>
+          <button class="button primary analyze-btn" id="analyze-btn" type="button">Analyze text <span>→</span></button>
+          <p class="privacy-note"><span>◈</span> Demo analysis runs in your browser. Your text is not uploaded.</p>
+        </div>
+        <div class="result-panel panel" id="result-panel">
+          <div class="panel-head"><div><span class="panel-kicker">ASSESSMENT</span><h3>Screening result</h3></div><span class="step-number">02 / 02</span></div>
+          <div class="empty-result" id="empty-result"><div class="empty-icon">⌕</div><h3>Waiting for input</h3><p>Enter a claim to see a sample risk assessment and language signals.</p><div class="empty-bars"><i></i><i></i><i></i></div></div>
+          <div class="result-content hidden" id="result-content">
+            <div class="result-status"><div><span class="status-label">TEXT-BASED SCREENING</span><h2 id="result-title">Needs review</h2><p id="result-summary">This claim should be checked.</p></div><div class="score-ring" id="score-ring"><span id="score">--</span><small>risk score</small></div></div>
+            <div class="meter"><div class="meter-label"><span>Potential language risk</span><b id="risk-label">Moderate</b></div><div class="meter-track"><span id="meter-fill"></span></div></div>
+            <h4>Signals noticed</h4><div class="signal-list" id="signal-list"></div>
+            <div class="next-check"><span class="next-icon">↗</span><div><b>What to do next</b><p id="next-step">Find independent sources and check the original context.</p></div></div>
+          </div>
+          <div class="result-footer"><span class="status-dot"></span> Screening only · Not a verified truth verdict</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="section-heading"><div class="eyebrow">THE PROCESS</div><h2>From viral text to <span class="gradient-text">clearer thinking.</span></h2><p>Our proposed ML workflow keeps the assessment understandable and encourages further verification.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">⌘</div><span class="card-num">01</span><h3>Clean & tokenize</h3><p>Normalize the submitted text and convert it into features the model can process.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">◈</div><span class="card-num">02</span><h3>Classify the text</h3><p>Start with TF-IDF and Logistic Regression; compare with advanced language models.</p></article>
+        <article class="feature-card"><div class="feature-icon green">◎</div><span class="card-num">03</span><h3>Explain the signals</h3><p>Show a score, confidence and language patterns—not just a black-box label.</p></article>
+        <article class="feature-card"><div class="feature-icon orange">↗</div><span class="card-num">04</span><h3>Verify with evidence</h3><p>Check original sources, corroborating reports, dates and context before deciding.</p></article>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="about-copy"><div class="eyebrow">WHY SIGNALCHECK?</div><h2>Information moves fast.<br><span class="gradient-text">Verification should be easier.</span></h2><p>Misinformation can spread quickly, and fabricated headlines may sound credible. SignalCheck is designed as a first-pass assistant for readers, journalists, educators and research teams.</p><a class="button secondary" href="#detector">Try the screening demo →</a></div>
+      <div class="about-list"><div><span class="list-icon">01</span><div><b>Fast first-pass screening</b><p>Quickly review text for patterns that deserve attention.</p></div></div><div><span class="list-icon">02</span><div><b>Explainable output</b><p>See the language signals behind the demo's risk score.</p></div></div><div><span class="list-icon">03</span><div><b>Responsible by design</b><p>Encourage human judgment, evidence and independent checks.</p></div></div></div>
+    </section>
+
+    <section class="responsible section" id="limits"><div class="responsible-icon">⚠</div><div><div class="eyebrow">RESPONSIBLE AI</div><h2>A risk signal is <span class="gradient-text">not a final verdict.</span></h2><p>This website currently uses a simple browser-based heuristic demo, not a trained machine-learning model or live fact-checking service. It cannot establish whether a claim is true or false. Real deployment should use a tested model, credible evidence retrieval, calibrated confidence, privacy safeguards and human review.</p></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-icon">S</span><span>Signal<span class="accent">Check</span><small>AI FAKE NEWS DETECTOR</small></span></a><div>Built for ML Sprint 2026 · Binary Coders</div><div class="footer-tag">DETECT THE CLAIM. CHECK THE EVIDENCE.</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
